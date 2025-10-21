@@ -127,7 +127,10 @@ class OrderedSet:
         :param items: (tuple), the specified items to be searched.
         :return: (bool), ``True`` if all of the items in the specified collection exist in this set, ``False`` otherwise.
         """
-        return all(item in self for item in items)
+        for item in items:
+            if item not in self:
+                return False
+        return True
 
     def contains_any(self, *items):
         """
