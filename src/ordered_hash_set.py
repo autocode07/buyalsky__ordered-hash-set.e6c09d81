@@ -145,8 +145,6 @@ class OrderedSet:
         if self.__len__() >= index:
             IndexError("Index is out of range")
 
-        item = self._first
-
         for i in range(index):
             item = self._items[self._items[item][1][1]][0]
 
