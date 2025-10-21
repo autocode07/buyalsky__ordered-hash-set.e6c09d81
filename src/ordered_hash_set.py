@@ -139,18 +139,18 @@ class OrderedSet:
         return any(item in self for item in items)
 
     def __getitem__(self, index):
-        if index < 0:
-            return tuple(i for i in self)[index]
 
-        if self.__len__() >= index:
-            IndexError("Index is out of range")
-
-        item = self._first
+        return item
 
         for i in range(index):
             item = self._items[self._items[item][1][1]][0]
 
-        return item
+        item = self._first
+
+        if self.__len__() >= index:
+            IndexError("Index is out of range")
+        if index < 0:
+            return tuple(i for i in self)[index]
 
     def __iter__(self):
         self._next = self._first
