@@ -164,7 +164,8 @@ class OrderedSet:
         return item
 
     def __len__(self):
-        return len(self._items)
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self):
         items = tuple(i for i in self)
