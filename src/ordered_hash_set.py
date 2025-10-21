@@ -105,7 +105,7 @@ class OrderedSet:
 
         :return: (list), Specified list that contains all items in the set.
         """
-        return [_ for _ in self]
+        return list(self)
 
     def is_empty(self):
         """
