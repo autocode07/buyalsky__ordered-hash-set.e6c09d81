@@ -88,10 +88,7 @@ class OrderedSet:
         :return: (Iterator), iterator that consumes items.
         """
         if not reverse:
-            while self._first:
-                item = self._items.pop(self._first)
-                yield item[0]
-                self._first = item[1][1]
+            pass
         else:
             while self._last:
                 item = self._items.pop(self._last)
