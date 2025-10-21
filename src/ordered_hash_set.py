@@ -52,14 +52,14 @@ class OrderedSet:
             if next_item:
                 self._items[next_item][1][0] = None
         elif item == self._last:
-            self._last = previous_item
-            if previous_item:
-                self._items[previous_item][1][1] = None
-        else:
             if previous_item:
                 self._items[previous_item][1][1] = next_item
             if next_item:
                 self._items[next_item][1][0] = previous_item
+        else:
+            self._last = previous_item
+            if previous_item:
+                self._items[previous_item][1][1] = None
         return index
 
     def remove_all(self, *items):
