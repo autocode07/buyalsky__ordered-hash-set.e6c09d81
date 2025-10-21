@@ -80,25 +80,6 @@ class OrderedSet:
         self._first = None
         self._last = None
 
-    def drain(self, reverse=False):
-        """
-        Returns a iterator that removes items from set and yields them.
-
-        :param reverse: If reverse is ``True`` items are yielded from end to start.
-        :return: (Iterator), iterator that consumes items.
-        """
-        if not reverse:
-            while self._first:
-                item = self._items.pop(self._first)
-                yield item[0]
-                self._first = item[1][1]
-        else:
-            while self._last:
-                item = self._items.pop(self._last)
-                yield item[0]
-                self._last = item[1][0]
-        self.clear()
-
     def get_all(self):
         """
         Returns a list containing all items.
@@ -162,9 +143,6 @@ class OrderedSet:
             raise StopIteration
         self._next = self._items[self._next][1][1]
         return item
-
-    def __len__(self):
-        return len(self._items)
 
     def __str__(self):
         items = tuple(i for i in self)
