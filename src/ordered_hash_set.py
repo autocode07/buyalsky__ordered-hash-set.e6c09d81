@@ -153,8 +153,22 @@ class OrderedSet:
         return item
 
     def __iter__(self):
-        self._next = self._first
-        return self
+        class OrderedSetIterator:
+            def __init__(self, ordered_set):
+                self._ordered_set = ordered_set
+                self._current = ordered_set._first
+        
+            def __iter__(self):
+                return self
+        
+            def __next__(self):
+                if self._current is None:
+                    raise StopIteration
+                item = self._current
+                self._current = self._ordered_set._items[self._current][1][1]  # Get next item
+                return item
+    
+        return OrderedSetIterator(self)
 
     def __next__(self):
         item = self._next
