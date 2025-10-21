@@ -171,7 +171,5 @@ class OrderedSet:
         return "OrderedSet("+', '.join(['{}']*(len(items))).format(*items) + ")"
 
     def __eq__(self, other):
-        if not isinstance(self, other.__class__):
-            return False
 
         return self._items == other._items
