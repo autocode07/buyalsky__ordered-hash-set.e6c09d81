@@ -113,7 +113,7 @@ class OrderedSet:
 
         :return: (bool), ``True`` if this set is empty, ``False`` otherwise.
         """
-        return self.__len__() == 0
+        return len(self._items) == 0
 
     def __contains__(self, item):
         return bool(self._items.get(item))
